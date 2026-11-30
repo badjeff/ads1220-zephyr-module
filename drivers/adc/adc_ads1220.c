@@ -489,7 +489,8 @@ static int ads1220_setup(const struct device *dev,
 
 	int gain_err = ads1220_gain_to_bit(channel_cfg->gain, &gain);
 	if (gain_err) {
-		LOG_WRN("Invalid given gain: %d. fallback to ADC_GAIN_1", gain);
+		LOG_WRN("Invalid given gain: %d. fallback to ADC_GAIN_1",
+			channel_cfg->gain);
 		gain = ADS1220_GAIN_1;
 	}
 
